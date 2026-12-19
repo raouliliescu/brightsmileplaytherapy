@@ -13,6 +13,7 @@
 
 - `engineering-docs/requirements/` — accepted detailed requirements
   - [R-DESIGN-001: Bright and Airy Visual Palette](engineering-docs/requirements/product/R-DESIGN-001-bright-airy-palette.md)
+  - [R-SITE-001: Bright Smile Play Therapy UK Multi-Page SEND Practice Website](engineering-docs/requirements/product/R-SITE-001-uk-play-therapy-site.md)
 - `engineering-docs/specifications/` — testable product and behavior contracts
 - `engineering-docs/decisions/` — durable decisions and rationale
 - `engineering-docs/design-notes/` — exploratory design work
@@ -26,6 +27,7 @@
 
 - [Project management current status](engineering-docs/wip/2026-12-19-project-management/CURRENT-STATUS.md)
 - [Maintenance current status](engineering-docs/wip/2026-12-19-maintenance/CURRENT-STATUS.md)
+- [Play therapy site current status](engineering-docs/wip/2026-12-19-play-therapy-site/CURRENT-STATUS.md)
 
 ## Archived Workstream Status Files
 
