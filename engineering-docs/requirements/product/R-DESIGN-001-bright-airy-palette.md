@@ -3,7 +3,7 @@ id: R-DESIGN-001
 title: Bright and Airy Visual Palette, Typography Colors, and Button Structure
 type: concrete-requirement
 priority: wanted
-status: repo-validated
+status: manually validated
 ---
 
 # R-DESIGN-001: Bright and Airy Visual Palette, Typography Colors, and Button Structure
@@ -32,4 +32,4 @@ hierarchy.
 ## Related Records
 
 - Root overview: [`REQUIREMENTS.md`](../../../REQUIREMENTS.md)
-- Active workstream: [`engineering-docs/wip/2026-12-19-visual-theme/CURRENT-STATUS.md`](../../wip/2026-12-19-visual-theme/CURRENT-STATUS.md)
+- Archived workstream: [`engineering-docs/archive/2026-12-19-visual-theme/CURRENT-STATUS.md`](../../archive/2026-12-19-visual-theme/CURRENT-STATUS.md)

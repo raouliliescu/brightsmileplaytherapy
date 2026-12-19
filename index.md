@@ -26,7 +26,10 @@
 
 - [Project management current status](engineering-docs/wip/2026-12-19-project-management/CURRENT-STATUS.md)
 - [Maintenance current status](engineering-docs/wip/2026-12-19-maintenance/CURRENT-STATUS.md)
-- [Visual theme current status](engineering-docs/wip/2026-12-19-visual-theme/CURRENT-STATUS.md)
+
+## Archived Workstream Status Files
+
+- [Visual theme archived status](engineering-docs/archive/2026-12-19-visual-theme/CURRENT-STATUS.md)
 
 ## Other Existing Documentation
 

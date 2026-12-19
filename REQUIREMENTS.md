@@ -31,7 +31,7 @@ colors, and structured pill action buttons.
 
 Priority: wanted
 
-Status: repo-validated
+Status: manually validated
 
 Canonical record:
 
