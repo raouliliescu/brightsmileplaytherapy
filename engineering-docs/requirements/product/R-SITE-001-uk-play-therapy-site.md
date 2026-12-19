@@ -3,7 +3,7 @@ id: R-SITE-001
 title: Bright Smile Play Therapy UK Multi-Page SEND Practice Website
 type: concrete-requirement
 priority: gating
-status: accepted
+status: repo-validated
 ---
 
 # R-SITE-001: Bright Smile Play Therapy UK Multi-Page SEND Practice Website

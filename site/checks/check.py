@@ -54,80 +54,84 @@ def serve_site(directory: pathlib.Path) -> Iterator[str]:
             server.shutdown()
 
 
-def run_checks(url: str) -> None:
-    """Load ``url`` in each viewport and exit with every failure found, or report success."""
+def run_checks(urls: list[str]) -> None:
+    """Load each URL in ``urls`` across viewports and exit with every failure found."""
     errors: list[str] = []
 
     with sync_playwright() as playwright:
         browser = playwright.chromium.launch()
         try:
-            for label, width, height in VIEWPORTS:
-                page = browser.new_page(viewport={"width": width, "height": height})
-                page.on("pageerror", lambda exc, v=label: errors.append(f"[{v}] pageerror: {exc}"))
-                page.on(
-                    "console",
-                    lambda msg, v=label: (
-                        errors.append(f"[{v}] console.error: {msg.text}") if msg.type == "error" else None
-                    ),
-                )
-                page.on(
-                    "requestfailed",
-                    lambda req, v=label: errors.append(
-                        f"[{v}] requestfailed: {req.url} ({req.failure})"
-                    ),
-                )
-                page.on(
-                    "response",
-                    lambda res, v=label: (
-                        errors.append(f"[{v}] HTTP {res.status}: {res.url}") if res.status >= 400 else None
-                    ),
-                )
+            for url in urls:
+                for label, width, height in VIEWPORTS:
+                    page = browser.new_page(viewport={"width": width, "height": height})
+                    page.on("pageerror", lambda exc, v=label, u=url: errors.append(f"[{v} {u}] pageerror: {exc}"))
+                    page.on(
+                        "console",
+                        lambda msg, v=label, u=url: (
+                            errors.append(f"[{v} {u}] console.error: {msg.text}") if msg.type == "error" else None
+                        ),
+                    )
+                    page.on(
+                        "requestfailed",
+                        lambda req, v=label, u=url: errors.append(
+                            f"[{v} {u}] requestfailed: {req.url} ({req.failure})"
+                        ),
+                    )
+                    page.on(
+                        "response",
+                        lambda res, v=label, u=url: (
+                            errors.append(f"[{v} {u}] HTTP {res.status}: {res.url}") if res.status >= 400 else None
+                        ),
+                    )
 
-                try:
-                    response = page.goto(url, wait_until="networkidle")
-                    status = "no response" if response is None else str(response.status)
-                    reached = response is not None and response.status < 400
-                except PlaywrightError as exc:
-                    status = str(exc).splitlines()[0]
-                    reached = False
-                if not reached:
-                    errors.append(f"[{label}] navigation to {url} failed: {status}")
+                    try:
+                        response = page.goto(url, wait_until="networkidle")
+                        status = "no response" if response is None else str(response.status)
+                        reached = response is not None and response.status < 400
+                    except PlaywrightError as exc:
+                        status = str(exc).splitlines()[0]
+                        reached = False
+                    if not reached:
+                        errors.append(f"[{label} {url}] navigation failed: {status}")
+                        page.close()
+                        continue
+
+                    title = page.title().strip()
+                    if not title:
+                        errors.append(f"[{label} {url}] document <title> is empty")
+
+                    has_main = page.evaluate(
+                        "() => { const main = document.querySelector('main'); return Boolean(main && main.innerText.trim().length > 0); }"
+                    )
+                    if not has_main:
+                        errors.append(f"[{label} {url}] missing or empty <main> landmark")
+
+                    overflow = page.evaluate(
+                        "() => document.documentElement.scrollWidth > document.documentElement.clientWidth"
+                    )
+                    if overflow:
+                        errors.append(f"[{label} {url}] horizontal overflow detected ({width}x{height})")
+
                     page.close()
-                    continue
-
-                title = page.title().strip()
-                if not title:
-                    errors.append(f"[{label}] document <title> is empty")
-
-                has_main = page.evaluate(
-                    "() => { const main = document.querySelector('main'); return Boolean(main && main.innerText.trim().length > 0); }"
-                )
-                if not has_main:
-                    errors.append(f"[{label}] missing or empty <main> landmark")
-
-                overflow = page.evaluate(
-                    "() => document.documentElement.scrollWidth > document.documentElement.clientWidth"
-                )
-                if overflow:
-                    errors.append(f"[{label}] horizontal overflow detected ({width}x{height})")
-
-                page.close()
         finally:
             browser.close()
 
     if errors:
         raise SystemExit("Browser checks failed:\n" + "\n".join(f"  - {item}" for item in errors))
     checked = ", ".join(f"{label} ({w}x{h})" for label, w, h in VIEWPORTS)
-    print(f"OK: verified {checked} — 0 HTTP/console/page errors, <main> rendered, 0 horizontal overflow.")
+    print(f"OK: verified {len(urls)} page(s) across {checked} — 0 HTTP/console/page errors, <main> rendered, 0 horizontal overflow.")
 
 
 def main() -> None:
     site_dir = pathlib.Path(__file__).resolve().parents[1]
     if len(sys.argv) > 1:
-        run_checks(sys.argv[1])
+        run_checks([sys.argv[1]])
     else:
-        with serve_site(site_dir) as url:
-            run_checks(url)
+        html_pages = sorted(p.name for p in site_dir.glob("*.html"))
+        if not html_pages:
+            raise SystemExit(f"No HTML pages found under {site_dir}")
+        with serve_site(site_dir) as base_url:
+            run_checks([f"{base_url}{page}" for page in html_pages])
 
 
 if __name__ == "__main__":

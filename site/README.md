@@ -33,8 +33,12 @@ URL exactly as given, so it may name one page:
 
 ```text
 site/
-  index.html         semantic HTML5 entry page
-  css/styles.css     design tokens (:root), responsive layout, bright & airy theme
-  js/main.js         progressive-enhancement JavaScript
-  checks/check.py    headless Chromium check across desktop and mobile viewports
+  index.html         Home page (UK play therapy overview)
+  services.html      In-person, school/SEN & online services
+  about.html         About Adina Ciuche, PTUK & BAPT credentials
+  faqs.html          Parent, carer & SENCO frequently asked questions
+  contact.html       Enquiry guidance & interactive summary builder
+  css/styles.css     Design tokens (:root), responsive layout, warm daylight theme
+  js/main.js         Progressive-enhancement JavaScript
+  checks/check.py    Headless Chromium check across all pages and viewports
 ```
