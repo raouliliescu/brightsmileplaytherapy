@@ -27,10 +27,10 @@
 
 - [Project management current status](engineering-docs/wip/2026-12-19-project-management/CURRENT-STATUS.md)
 - [Maintenance current status](engineering-docs/wip/2026-12-19-maintenance/CURRENT-STATUS.md)
-- [Play therapy site current status](engineering-docs/wip/2026-12-19-play-therapy-site/CURRENT-STATUS.md)
 
 ## Archived Workstream Status Files
 
+- [Play therapy site archived status](engineering-docs/archive/2026-12-19-play-therapy-site/CURRENT-STATUS.md)
 - [GitHub Pages archived status](engineering-docs/archive/2026-12-19-github-pages/CURRENT-STATUS.md)
 - [Visual theme archived status](engineering-docs/archive/2026-12-19-visual-theme/CURRENT-STATUS.md)
 

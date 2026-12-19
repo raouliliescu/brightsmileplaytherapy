@@ -3,7 +3,7 @@ id: R-SITE-001
 title: Bright Smile Play Therapy UK Multi-Page SEND Practice Website
 type: concrete-requirement
 priority: gating
-status: repo-validated
+status: manually validated
 ---
 
 # R-SITE-001: Bright Smile Play Therapy UK Multi-Page SEND Practice Website
@@ -50,4 +50,4 @@ preserving the bright, warm, luminous daylight visual system (`R-DESIGN-001`).
 
 - Root overview: [`REQUIREMENTS.md`](../../../REQUIREMENTS.md)
 - Visual design system: [`R-DESIGN-001`](R-DESIGN-001-bright-airy-palette.md)
-- Active workstream: [`engineering-docs/wip/2026-12-19-play-therapy-site/CURRENT-STATUS.md`](../../wip/2026-12-19-play-therapy-site/CURRENT-STATUS.md)
+- Archived workstream: [`engineering-docs/archive/2026-12-19-play-therapy-site/CURRENT-STATUS.md`](../../archive/2026-12-19-play-therapy-site/CURRENT-STATUS.md)

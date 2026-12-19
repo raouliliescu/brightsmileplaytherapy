@@ -31,7 +31,7 @@ disabilities (SEND) from UK-licensed therapist Jane Doe (PTUK & BAPT).
 
 Priority: gating
 
-Status: repo-validated
+Status: manually validated
 
 Canonical record:
 
