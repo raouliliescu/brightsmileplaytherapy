@@ -29,6 +29,7 @@
 
 ## Archived Workstream Status Files
 
+- [GitHub Pages archived status](engineering-docs/archive/2026-12-19-github-pages/CURRENT-STATUS.md)
 - [Visual theme archived status](engineering-docs/archive/2026-12-19-visual-theme/CURRENT-STATUS.md)
 
 ## Other Existing Documentation

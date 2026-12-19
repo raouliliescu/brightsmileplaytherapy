@@ -19,6 +19,10 @@ introduces versioned releases later.
 None: the project cuts no versioned release tags by default. Publishing is a
 static deployment of `site/` after the gate passes.
 
+GitHub Pages deployment is configured in `.github/workflows/deploy-pages.yml`
+to deploy `site/` automatically on push to `main` (and via manual
+`workflow_dispatch`) when GitHub Pages is set to **Source: GitHub Actions**.
+
 ## Static Website Conventions
 
 1. Keep website files under `site/` (`site/index.html`, `site/css/`, `site/js/`,
