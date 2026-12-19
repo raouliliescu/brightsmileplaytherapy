@@ -14,7 +14,7 @@ Current branch: `ws-visual-theme/bright-airy-palette`
 
 Target branch: `main`
 
-Delivery method: `direct-main` via `git merge --no-ff` under `WORKFLOW-LOCAL.md` local-first exception (pending human visual acceptance)
+Delivery method: `direct-main` via `git merge --no-ff` or GitHub PR (pending human visual acceptance)
 
 ## Goal
 
@@ -56,8 +56,7 @@ sunlit accents per product-owner feedback:
     `http://localhost:8000/`.
 - External state:
   - Local preview server running (`python3 -m http.server 8000 --bind 0.0.0.0 --directory site`, PID 476).
-  - No Git `origin` remote configured yet; operating under `WORKFLOW-LOCAL.md`
-    local-first exception.
+  - Git `origin` remote configured (`git@github.com:raouliliescu/brightsmileplaytherapy.git`) with `main`, `ws-visual-theme/bright-airy-palette`, and `coordination` pushed (ending the local-first no-remote condition in `WORKFLOW-LOCAL.md`).
 - Uncommitted changes:
   - None after checkpoint commit.
 
@@ -68,7 +67,7 @@ sunlit accents per product-owner feedback:
    Requirements: `R-DESIGN-001`
    Done means: either apply further hue/button refinements on
    `ws-visual-theme/bright-airy-palette`, or conclude `visual-theme` and
-   integrate into local `main` via `git merge --no-ff`.
+   integrate into `main` (and push to `origin`).
    Verification: `/opt/playwright/venv/bin/python site/checks/check.py` and
    `git diff --check`.
    Reopen if: the product owner requests further palette or typography changes.
