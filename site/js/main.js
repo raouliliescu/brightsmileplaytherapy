@@ -48,6 +48,7 @@
   var enquiryForm = document.getElementById("enquiry-builder");
   var enquiryOutput = document.getElementById("enquiry-output");
   var copyBtn = document.getElementById("copy-enquiry-btn");
+  var emailBtn = document.getElementById("email-enquiry-btn");
   var copyStatus = document.getElementById("copy-status");
 
   if (enquiryForm && enquiryOutput) {
@@ -59,7 +60,7 @@
 
     var buildSummary = function () {
       var lines = [
-        "Enquiry for Adina Ciuche (Bright Smile Play Therapy)",
+        "Enquiry for Jane Doe (Bright Smile Play Therapy)",
         "Enquiring as: " + (roleField ? roleField.value : ""),
         "Preferred format: " + (formatField ? formatField.value : ""),
         "Child's age bracket: " + (ageField ? ageField.value : ""),
@@ -69,7 +70,14 @@
       if (notes) {
         lines.push("Notes: " + notes);
       }
-      enquiryOutput.textContent = lines.join("\n");
+      var summary = lines.join("\n");
+      enquiryOutput.textContent = summary;
+
+      if (emailBtn) {
+        var subject = encodeURIComponent("Play Therapy Enquiry — Bright Smile Play Therapy");
+        var body = encodeURIComponent(summary);
+        emailBtn.setAttribute("href", "mailto:enquiries@brightsmileplaytherapy.co.uk?subject=" + subject + "&body=" + body);
+      }
     };
 
     enquiryForm.addEventListener("input", buildSummary);

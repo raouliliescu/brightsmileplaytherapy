@@ -27,7 +27,7 @@ Validation:
 
 Statement: Deliver a UK-English (`en-GB`) multi-page website under `site/`
 offering play therapy services for children with special educational needs and
-disabilities (SEND) from UK-licensed therapist Adina Ciuche (PTUK & BAPT).
+disabilities (SEND) from UK-licensed therapist Jane Doe (PTUK & BAPT).
 
 Priority: gating
 

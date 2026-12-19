@@ -35,7 +35,7 @@ URL exactly as given, so it may name one page:
 site/
   index.html         Home page (UK play therapy overview)
   services.html      In-person, school/SEN & online services
-  about.html         About Adina Ciuche, PTUK & BAPT credentials
+  about.html         About Jane Doe, PTUK & BAPT credentials
   faqs.html          Parent, carer & SENCO frequently asked questions
   contact.html       Enquiry guidance & interactive summary builder
   css/styles.css     Design tokens (:root), responsive layout, warm daylight theme
