@@ -256,7 +256,79 @@ summary:focus-visible {
   }
 }
 
-/* Sunlit, warm & airy hero sections */
+/* Sunlit, warm & airy hero sections & layered transparent background art */
+.hero,
+.page-hero,
+.bg-art-nature,
+.bg-art-playroom,
+.bg-art-school {
+  position: relative;
+  overflow: hidden;
+}
+
+.hero > .container,
+.page-hero > .container,
+.bg-art-nature > .container,
+.bg-art-playroom > .container,
+.bg-art-school > .container {
+  position: relative;
+  z-index: 1;
+}
+
+.bg-art-nature::before,
+.bg-art-playroom::before,
+.bg-art-school::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-repeat: no-repeat;
+  background-size: cover;
+  mix-blend-mode: multiply;
+}
+
+.bg-art-nature::before {
+  background-image: url("../assets/bg-play-nature.jpg");
+  background-position: right bottom;
+  opacity: 0.36;
+  -webkit-mask-image: linear-gradient(90deg, rgba(0, 0, 0, 0.14) 0%, rgba(0, 0, 0, 0.65) 48%, rgba(0, 0, 0, 0.96) 100%);
+  mask-image: linear-gradient(90deg, rgba(0, 0, 0, 0.14) 0%, rgba(0, 0, 0, 0.65) 48%, rgba(0, 0, 0, 0.96) 100%);
+}
+
+.bg-art-playroom::before {
+  background-image: url("../assets/bg-playroom-toys.jpg");
+  background-position: right center;
+  opacity: 0.24;
+  -webkit-mask-image: linear-gradient(90deg, rgba(0, 0, 0, 0.1) 0%, rgba(0, 0, 0, 0.45) 42%, rgba(0, 0, 0, 0.95) 100%);
+  mask-image: linear-gradient(90deg, rgba(0, 0, 0, 0.1) 0%, rgba(0, 0, 0, 0.45) 42%, rgba(0, 0, 0, 0.95) 100%);
+}
+
+.bg-art-school::before {
+  background-image: url("../assets/bg-school-garden.jpg");
+  background-position: center bottom;
+  opacity: 0.24;
+  -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.16) 0%, rgba(0, 0, 0, 0.72) 52%, rgba(0, 0, 0, 0.95) 100%);
+  mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.16) 0%, rgba(0, 0, 0, 0.72) 52%, rgba(0, 0, 0, 0.95) 100%);
+}
+
+.section.bg-art-nature::before,
+.section.bg-art-playroom::before,
+.section.bg-art-school::before {
+  opacity: 0.22;
+}
+
+@media (max-width: 720px) {
+  .bg-art-nature::before,
+  .bg-art-playroom::before,
+  .bg-art-school::before {
+    opacity: 0.16;
+    background-position: center bottom;
+    -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.22) 0%, rgba(0, 0, 0, 0.78) 100%);
+    mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.22) 0%, rgba(0, 0, 0, 0.78) 100%);
+  }
+}
+
 .hero,
 .page-hero {
   background:
@@ -528,7 +600,9 @@ summary:focus-visible {
   padding: 1.85rem;
   border-radius: var(--radius);
   border: 1px solid var(--border);
-  background-color: var(--surface);
+  background-color: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
   box-shadow: var(--shadow-card);
   transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
 }

@@ -40,5 +40,6 @@ site/
   contact.html       Enquiry guidance & interactive summary builder
   css/styles.css     Design tokens (:root), responsive layout, warm daylight theme
   js/main.js         Progressive-enhancement JavaScript
+  assets/            Watercolour background illustrations (nature, playroom, school)
   checks/check.py    Headless Chromium check across all pages and viewports
 ```

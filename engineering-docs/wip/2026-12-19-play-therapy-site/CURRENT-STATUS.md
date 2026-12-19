@@ -46,7 +46,11 @@ Play Therapy and Adina Ciuche (`R-SITE-001`) on `ws-play-therapy-site/uk-practic
     fabricated contact addresses).
   - `site/css/styles.css` & `site/js/main.js`: Extended the warm sunlit palette
     (`R-DESIGN-001`) with multi-page navigation, split grids, FAQ accordions,
-    contact enquiry form styles, and progressive UI behaviour.
+    contact enquiry form styles, progressive UI behaviour, and soft
+    semi-transparent watercolour background layers (`mix-blend-mode: multiply` +
+    gradient `mask-image`).
+  - `site/assets/`: Added three 16:9 watercolour illustrations:
+    `bg-play-nature.jpg`, `bg-playroom-toys.jpg`, and `bg-school-garden.jpg`.
   - `site/checks/check.py` & `site/README.md`: Extended headless Chromium checks
     to verify all five HTML pages across desktop and mobile viewports.
 - Requirements:
