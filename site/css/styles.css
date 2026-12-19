@@ -4,39 +4,42 @@
   --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
-  /* Luminous, sunlit daylight surfaces */
-  --bg: #fbfdff;
-  --bg-warm: #fffaf0;
-  --bg-sky: #eaf7fb;
-  --bg-muted: #f2f9fc;
+  /* Luminous, sunlit warm-daylight surfaces */
+  --bg: #fffdf9;
+  --bg-sun: #fff4da;
+  --bg-peach: #ffefe5;
+  --bg-muted: #fdf7ef;
   --surface: #ffffff;
-  --surface-glass: rgba(255, 255, 255, 0.86);
-  --surface-code: #edf7fa;
+  --surface-glass: rgba(255, 253, 249, 0.86);
+  --surface-code: #fff3ea;
 
-  /* Softened, high-contrast coastal slate typography */
-  --ink-heading: #1b3b4f;
-  --ink: #2f4c5f;
-  --ink-muted: #506c7e;
-  --ink-code: #0e5a64;
+  /* Warm, softened high-contrast cocoa & sandstone typography */
+  --ink-heading: #2f231d;
+  --ink: #4a3b32;
+  --ink-muted: #6d5a4e;
+  --ink-code: #9e3b20;
 
-  /* Fresh ocean-teal & warm sunbeam accents */
-  --accent: #0c7783;
-  --accent-hover: #085f69;
-  --accent-gradient: linear-gradient(135deg, #0e808d 0%, #0a6c77 100%);
-  --accent-gradient-hover: linear-gradient(135deg, #0a6d78 0%, #075963 100%);
-  --accent-soft: #e5f6f8;
-  --accent-soft-hover: #d4f0f4;
-  --accent-border: #bce4ea;
-  --sun-accent: #f3a833;
-  --sun-soft: #fff2d6;
+  /* Warm coral-terracotta & golden honey-amber accents */
+  --accent: #c24829;
+  --accent-hover: #a63a1e;
+  --accent-gradient: linear-gradient(135deg, #c74d2e 0%, #b33f22 100%);
+  --accent-gradient-hover: linear-gradient(135deg, #b54124 0%, #9b341a 100%);
+  --accent-soft: #fff1e8;
+  --accent-soft-hover: #ffe3d3;
+  --accent-border: #f4cbb6;
 
-  /* Whisper-light borders, soft elevation & airy geometry */
-  --border: #e1eef4;
-  --border-hover: #bedde8;
-  --shadow-card: 0 12px 32px -12px rgba(22, 50, 68, 0.07), 0 2px 8px -2px rgba(12, 119, 131, 0.04);
-  --shadow-card-hover: 0 20px 40px -14px rgba(22, 50, 68, 0.11), 0 4px 12px -2px rgba(12, 119, 131, 0.07);
-  --shadow-button: 0 10px 24px -6px rgba(12, 119, 131, 0.28);
-  --shadow-button-hover: 0 14px 28px -6px rgba(12, 119, 131, 0.36);
+  --sun-accent: #f3a126;
+  --sun-soft: #fff3d6;
+  --sun-border: #f6dba6;
+  --sun-ink: #965008;
+
+  /* Whisper-light warm almond borders, sunlit elevation & airy geometry */
+  --border: #f1e5d8;
+  --border-hover: #e7cbb6;
+  --shadow-card: 0 12px 32px -12px rgba(74, 52, 35, 0.08), 0 2px 8px -2px rgba(194, 72, 41, 0.04);
+  --shadow-card-hover: 0 20px 40px -14px rgba(74, 52, 35, 0.12), 0 4px 12px -2px rgba(194, 72, 41, 0.08);
+  --shadow-button: 0 10px 24px -6px rgba(194, 72, 41, 0.30);
+  --shadow-button-hover: 0 14px 28px -6px rgba(194, 72, 41, 0.38);
 
   --max-width: 72rem;
   --radius: 1.125rem;
@@ -125,7 +128,7 @@ button:focus-visible {
   }
 }
 
-/* Sticky, translucent daylight header */
+/* Sticky, translucent warm-daylight header */
 .site-header {
   position: sticky;
   top: 0;
@@ -161,10 +164,10 @@ button:focus-visible {
 }
 
 .brand-mark {
-  width: 0.7rem;
-  height: 0.7rem;
+  width: 0.72rem;
+  height: 0.72rem;
   border-radius: 50%;
-  background: radial-gradient(circle at 35% 35%, #ffd275 0%, var(--sun-accent) 70%);
+  background: radial-gradient(circle at 35% 35%, #ffd57a 0%, var(--sun-accent) 60%, #e06338 100%);
   box-shadow: 0 0 0 4px var(--sun-soft);
   flex-shrink: 0;
 }
@@ -191,7 +194,7 @@ button:focus-visible {
 }
 
 .nav-list a:hover {
-  color: var(--ink-heading);
+  color: var(--accent);
   background-color: var(--accent-soft);
 }
 
@@ -209,12 +212,12 @@ button:focus-visible {
   }
 }
 
-/* Sunlit, airy hero section */
+/* Sunlit, warm & airy hero section */
 .hero {
   padding-block: clamp(4.25rem, 9vw, 7rem);
   background:
-    radial-gradient(circle at 12% 18%, var(--bg-warm) 0%, transparent 52%),
-    radial-gradient(circle at 88% 20%, var(--bg-sky) 0%, transparent 48%),
+    radial-gradient(circle at 12% 18%, var(--bg-sun) 0%, transparent 52%),
+    radial-gradient(circle at 88% 20%, var(--bg-peach) 0%, transparent 48%),
     linear-gradient(180deg, #ffffff 0%, var(--bg) 100%);
   border-bottom: 1px solid var(--border);
 }
@@ -230,13 +233,13 @@ button:focus-visible {
   margin: 0 0 1.15rem;
   padding: 0.36rem 0.95rem;
   border-radius: var(--radius-pill);
-  background-color: var(--accent-soft);
-  border: 1px solid var(--accent-border);
+  background-color: var(--sun-soft);
+  border: 1px solid var(--sun-border);
   font-size: 0.8rem;
   font-weight: 600;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: var(--accent);
+  color: var(--sun-ink);
 }
 
 .eyebrow::before {
@@ -244,7 +247,7 @@ button:focus-visible {
   width: 0.45rem;
   height: 0.45rem;
   border-radius: 50%;
-  background-color: var(--sun-accent);
+  background-color: var(--accent);
 }
 
 .hero h1 {
@@ -318,7 +321,7 @@ button:focus-visible {
 }
 
 .button-primary .button-icon {
-  background-color: rgba(255, 255, 255, 0.18);
+  background-color: rgba(255, 255, 255, 0.2);
   color: #ffffff;
 }
 
@@ -331,7 +334,7 @@ button:focus-visible {
 }
 
 .button-primary:hover .button-icon {
-  background-color: rgba(255, 255, 255, 0.26);
+  background-color: rgba(255, 255, 255, 0.28);
   transform: translateX(2px);
 }
 
@@ -339,7 +342,7 @@ button:focus-visible {
   border-color: var(--accent-border);
   background-color: var(--surface);
   color: var(--ink-heading);
-  box-shadow: 0 4px 14px -4px rgba(22, 50, 68, 0.06);
+  box-shadow: 0 4px 14px -4px rgba(74, 52, 35, 0.07);
 }
 
 .button-secondary .button-icon {
@@ -382,7 +385,7 @@ button:focus-visible {
   transform: translateY(-1px);
 }
 
-/* Breathable content sections & elevated cards */
+/* Breathable content sections & elevated warm cards */
 .section {
   padding-block: clamp(3.5rem, 6.5vw, 5.25rem);
 }
@@ -393,7 +396,7 @@ button:focus-visible {
 }
 
 .section-muted {
-  background: linear-gradient(180deg, var(--bg-muted) 0%, #f7fcfe 100%);
+  background: linear-gradient(180deg, var(--bg-muted) 0%, #fffbf5 100%);
   border-block: 1px solid var(--border);
 }
 

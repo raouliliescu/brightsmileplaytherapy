@@ -12,9 +12,10 @@ status: repo-validated
 
 The website under `site/` must present a bright, luminous, and airy visual
 identity (`color-scheme: light`) across desktop and mobile devices, using soft
-daylight background tones, generous breathing room, softened high-contrast slate
-typography colors, and modern structured pill buttons with clear primary and
-secondary hierarchy.
+warm-daylight background tones, warm coral-terracotta and honey-amber accents,
+generous breathing room, softened high-contrast warm cocoa/sandstone typography
+colors, and modern structured pill buttons with clear primary and secondary
+hierarchy.
 
 ## Acceptance Signals
 
