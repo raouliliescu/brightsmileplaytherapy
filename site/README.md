@@ -34,7 +34,7 @@ URL exactly as given, so it may name one page:
 ```text
 site/
   index.html         semantic HTML5 entry page
-  css/styles.css     design tokens (:root), responsive layout, light/dark theme
+  css/styles.css     design tokens (:root), responsive layout, bright & airy theme
   js/main.js         progressive-enhancement JavaScript
   checks/check.py    headless Chromium check across desktop and mobile viewports
 ```
