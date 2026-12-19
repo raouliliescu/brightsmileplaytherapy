@@ -1,0 +1,7 @@
+# brightsmileplaytherapy
+
+Describe the project purpose, audience, constraints, and development entry
+points here.
+
+For live status file state and the next resumable task, read
+[`CURRENT-STATUS.md`](CURRENT-STATUS.md).

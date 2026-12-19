@@ -1,0 +1,35 @@
+devcapsule-schema-version = 2
+
+[project]
+name = "brightsmileplaytherapy"
+slug = "brightsmileplaytherapy"
+creator = "mailto:iraoul@yahoo.com"
+mount = "/workspace/brightsmileplaytherapy"
+
+[capabilities]
+required = ["browser-automation", "node"]
+optional = ["antigravity-agent", "claude-code-agent", "codex-agent"]
+
+[capabilities.reasons]
+browser-automation = "headless Chromium checks in site/checks/check.py verify desktop and mobile rendering"
+
+[capabilities.resolution]
+frontend-ide = "codium"
+
+[recommendations]
+ide = "frontend-ide"
+
+[host.network.mode.recommended]
+value = "host"
+justification = "Allows the host browser on Linux and WSL2 to reach the local preview server on localhost:8000."
+
+[host.browser.host-open.recommended]
+value = true
+justification = "Opens local preview URLs and links from inside the capsule in the host's default browser."
+
+# The project's workflow choice.
+
+[workflow]
+definition = "devcapsule"
+version = "0.3.1"
+mode = "multiple-streams"
