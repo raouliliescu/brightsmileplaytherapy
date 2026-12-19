@@ -3,16 +3,19 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="color-scheme" content="light dark">
+  <meta name="color-scheme" content="light">
   <title>brightsmileplaytherapy</title>
-  <meta name="description" content="brightsmileplaytherapy — static website starter.">
+  <meta name="description" content="brightsmileplaytherapy — bright, airy static website.">
   <script>document.documentElement.classList.add("js");</script>
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
   <header class="site-header">
     <div class="container header-inner">
-      <a class="brand" href="#top">brightsmileplaytherapy</a>
+      <a class="brand" href="#top">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span>brightsmileplaytherapy</span>
+      </a>
       <nav aria-label="Primary">
         <ul class="nav-list">
           <li><a href="#highlights">Highlights</a></li>
@@ -25,7 +28,7 @@
 
   <main id="top">
     <section class="hero">
-      <div class="container">
+      <div class="container hero-inner">
         <p class="eyebrow">Static Web Starter</p>
         <h1>Clean HTML, modern CSS, and progressive JavaScript.</h1>
         <p class="lead">
@@ -34,8 +37,22 @@
           change in a real headless browser.
         </p>
         <div class="actions">
-          <a class="button button-primary" href="#highlights">Explore structure</a>
-          <a class="button button-secondary" href="#contact">Next steps</a>
+          <a class="button button-primary" href="#highlights">
+            <span class="button-label">Explore structure</span>
+            <span class="button-icon" aria-hidden="true">
+              <svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3.5 8h9M8.5 4l4 4-4 4"></path>
+              </svg>
+            </span>
+          </a>
+          <a class="button button-secondary" href="#contact">
+            <span class="button-label">Next steps</span>
+            <span class="button-icon" aria-hidden="true">
+              <svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4.5 6.5L8 10l3.5-3.5"></path>
+              </svg>
+            </span>
+          </a>
         </div>
       </div>
     </section>
@@ -61,7 +78,7 @@
     </section>
 
     <section id="about" class="section section-muted">
-      <div class="container">
+      <div class="container section-narrow">
         <h2>About This Workspace</h2>
         <p>
           Website source files live in <code>site/</code> while DevCapsule and
@@ -72,13 +89,23 @@
     </section>
 
     <section id="contact" class="section">
-      <div class="container">
+      <div class="container section-narrow">
         <h2>Ready to Customize</h2>
         <p>
           Start a local server with
           <code>python3 -m http.server 8000 --bind 0.0.0.0 --directory site</code>
           and replace these starter sections with your own content.
         </p>
+        <div class="actions section-actions">
+          <a class="button button-ghost" href="#top">
+            <span class="button-label">Back to top</span>
+            <span class="button-icon" aria-hidden="true">
+              <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M8 12.5v-9M4 7.5l4-4 4 4"></path>
+              </svg>
+            </span>
+          </a>
+        </div>
       </div>
     </section>
   </main>
