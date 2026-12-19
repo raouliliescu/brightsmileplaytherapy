@@ -12,6 +12,7 @@
 ## Engineering Records
 
 - `engineering-docs/requirements/` — accepted detailed requirements
+  - [R-DESIGN-001: Bright and Airy Visual Palette](engineering-docs/requirements/product/R-DESIGN-001-bright-airy-palette.md)
 - `engineering-docs/specifications/` — testable product and behavior contracts
 - `engineering-docs/decisions/` — durable decisions and rationale
 - `engineering-docs/design-notes/` — exploratory design work
@@ -25,6 +26,7 @@
 
 - [Project management current status](engineering-docs/wip/2026-12-19-project-management/CURRENT-STATUS.md)
 - [Maintenance current status](engineering-docs/wip/2026-12-19-maintenance/CURRENT-STATUS.md)
+- [Visual theme current status](engineering-docs/wip/2026-12-19-visual-theme/CURRENT-STATUS.md)
 
 ## Other Existing Documentation
 
