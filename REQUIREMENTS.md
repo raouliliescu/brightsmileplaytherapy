@@ -23,6 +23,29 @@ Validation:
 
 - Future sessions can map active work to stable requirement IDs.
 
+### R-SITE-001: Bright Smile Play Therapy UK Multi-Page SEND Practice Website
+
+Statement: Deliver a UK-English (`en-GB`) multi-page website under `site/`
+offering play therapy services for children with special educational needs and
+disabilities (SEND) from UK-licensed therapist Jane Doe (PTUK & BAPT).
+
+Priority: gating
+
+Status: manually validated
+
+Canonical record:
+
+- [`engineering-docs/requirements/product/R-SITE-001-uk-play-therapy-site.md`](engineering-docs/requirements/product/R-SITE-001-uk-play-therapy-site.md)
+
+Implementation:
+
+- `site/index.html`, `site/services.html`, `site/about.html`, `site/faqs.html`, `site/contact.html`
+- `site/css/styles.css`, `site/js/main.js`
+
+Validation:
+
+- `/opt/playwright/venv/bin/python site/checks/check.py` across all HTML pages and desktop/mobile viewports.
+
 ### R-DESIGN-001: Bright and Airy Visual Palette, Typography Colors, and Button Structure
 
 Statement: Present a consistently bright, luminous, and airy visual theme with
